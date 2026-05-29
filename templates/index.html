@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Weather App</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <nav class="row" style="background: grey; color: white;">
+        <div align="center">
+            <h1 class="col-md-3 text-center">Weather Detector</h1>
+        </div>
+    </nav>
+
+    <br><br>
+
+    <center class="row">
+
+        <form method="post" class="col-md-6 col-md-offset-3">
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <input type="text"
+                    class="form-control"
+                    placeholder="Search city" name="city">
+
+                <div class="input-group-btn">
+
+                    <button class="btn btn-default" type="submit">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+            {% if error %}
+            <h1 style="color:red;">ERROR!</h1>
+            {% elif con %}
+            <div class="results" style="margin-top:25px;">
+                <h1 style="color:blue;">{{city}}</h1>
+                <h2>Country code: {{con}}</h2>
+                <h4>Latitude:{{lat}} and Longitude:{{lon}}</h4>
+                <h4>weather: {{weather}}</h4>
+                <h4>temp: {{temp}}</h4>
+                <h4>pressure: {{pressure}}</h4>
+                <h4>humidity: {{humidity}}</h4>
+            </div>
+            {% endif %}
+
+        </form>
+
+    </center>
+
+</body>
+
+</html>
